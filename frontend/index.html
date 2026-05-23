@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temporal Network Analysis for Understanding Student Collaboration Over Time</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="vendor/project-shell.css">
+    <script src="vendor/plotly-2.35.2.min.js"></script>
+    <script src="vendor/project-shell.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">BSIT Final Year Project</p>
+                <h1>Temporal Network Analysis for Understanding Student Collaboration Over Time</h1>
+                <p class="hero-copy">A Python-first Chapter 17 translation that reconstructs temporal edge spells, daily network snapshots, activity formation and dissolution, expertise mixing, and a manual time-window explorer.</p>
+            </div>
+            <div class="hero-meta">
+                <div class="meta-chip">Temporal Network Analysis</div>
+                <div class="meta-chip">Daily + Weekly Snapshots</div>
+                <div class="meta-chip" id="generatedAt">Waiting for backend output</div>
+            </div>
+        </header>
+
+        <main>
+            <section class="stats-grid">
+                <article class="stat-card"><h2>Active Nodes</h2><p class="stat-value" id="activeNodes">--</p></article>
+                <article class="stat-card accent-card"><h2>Peak Day</h2><p class="stat-value" id="peakDay">--</p></article>
+                <article class="stat-card muted-card"><h2>Peak Density</h2><p class="stat-value" id="peakDensity">--</p></article>
+                <article class="stat-card muted-card"><h2>Avg Reciprocity</h2><p class="stat-value" id="avgReciprocity">--</p></article>
+            </section>
+
+            <section class="panel-grid">
+                <article class="panel"><div class="panel-heading"><h2>Daily Density</h2><p>Graph density across daily temporal snapshots.</p></div><div class="chart" id="densityChart"></div></article>
+                <article class="panel"><div class="panel-heading"><h2>Reciprocity and Centralization</h2><p>Daily reciprocity and degree centralization from the active temporal network.</p></div><div class="chart" id="structureChart"></div></article>
+                <article class="panel"><div class="panel-heading"><h2>Formation and Dissolution</h2><p>Daily counts of edge-spell starts and ends.</p></div><div class="chart" id="flowChart"></div></article>
+                <article class="panel"><div class="panel-heading"><h2>Top Degree Trajectories</h2><p>How the strongest actors change over time.</p></div><div class="chart" id="trajectoryChart"></div></article>
+                <article class="panel wide-panel"><div class="panel-heading"><h2>Expertise Mixing</h2><p>Daily interaction frequencies across expertise-level pairs.</p></div><div class="chart" id="mixingChart"></div></article>
+                <article class="panel"><div class="panel-heading"><h2>Weekly Snapshot Summary</h2><p>Week-level temporal summary from the daily series.</p></div><div class="chart" id="weeklyChart"></div></article>
+            </section>
+
+            <section class="panel manual-panel">
+                <div class="panel-heading"><h2>Manual Time-Window Explorer</h2><p>Enter a time window, a focal node, and a minimum degree threshold to estimate temporal reach and active-node activity.</p></div>
+                <div class="manual-layout">
+                    <form id="manualForm" class="input-grid"></form>
+                    <div class="manual-output">
+                        <div class="result-card" id="manualSummary">Awaiting manual temporal query.</div>
+                        <div class="chart compact-chart" id="manualChart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel wide-panel">
+                <div class="panel-heading with-controls">
+                    <div>
+                        <h2>Top Active Actors</h2>
+                        <p>Static summary for nodes that pass the chapter-style active-node threshold.</p>
+                    </div>
+                    <input id="nodeSearch" type="search" placeholder="Search by role, country, or expertise">
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Node</th>
+                                <th>Expertise</th>
+                                <th>Role</th>
+                                <th>Country</th>
+                                <th>Degree</th>
+                                <th>In</th>
+                                <th>Out</th>
+                                <th>PageRank</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nodeTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel status-panel"><h2>Backend Status</h2><p id="statusMessage">Loading dashboard data...</p></section>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
